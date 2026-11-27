@@ -1,0 +1,15 @@
+﻿{
+  "name": "socialstation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma modular de atendimento e relacionamento inteligente",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:backend": "npm run build --workspace=apps/backend",
+    "build:frontend": "npm run build --workspace=apps/frontend",
+    "build": "npm run build:backend && npm run build:frontend"
+  }
+}

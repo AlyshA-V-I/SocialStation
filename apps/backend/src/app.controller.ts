@@ -1,5 +1,6 @@
-
 import { Controller, Get } from '@nestjs/common';
+
+import type { HealthResponse } from '@socialstation/contracts';
 
 @Controller()
 export class AppController {
@@ -9,7 +10,7 @@ export class AppController {
   }
 
   @Get('health')
-  getHealth() {
+  getHealth(): HealthResponse {
     return {
       status: 'online',
       application: 'SocialStation',
