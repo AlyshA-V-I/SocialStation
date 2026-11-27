@@ -1,3 +1,8 @@
+import type {
+  ApiError,
+  ApiResponse,
+} from '@socialstation/contracts';
+
 const API_BASE_URL =
   import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -17,17 +22,21 @@ async function request<T>(
     },
   });
 
-  if (!response.ok) {
-    throw new Error(
-      `Erro na API: ${response.status} - ${response.statusText}`,
-    );
-  }
-
   if (response.status === 204) {
     return undefined as T;
   }
 
-  return response.json() as Promise<T>;
+  if (!response.ok) {
+    const error = (await response.json()) as ApiError;
+
+    throw new Error(
+      `[${error.error.code}] ${error.error.message}`,
+    );
+  }
+
+  const result = (await response.json()) as ApiResponse<T>;
+
+  return result.data;
 }
 
 export const http = {
