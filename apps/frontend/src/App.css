@@ -1,0 +1,48 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10141c;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard {
+  padding: 40px;
+}
+
+header h1 {
+  margin-bottom: 5px;
+  font-size: 32px;
+}
+
+header p {
+  color: #94a3b8;
+}
+
+.connection-card {
+  margin-top: 35px;
+  padding: 25px;
+  max-width: 400px;
+  background: #1c2431;
+  border: 1px solid #303b4d;
+  border-radius: 12px;
+}
+
+.connection-card h2 {
+  font-size: 18px;
+  margin-top: 0;
+}
+
+.online {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.offline {
+  color: #ef4444;
+  font-weight: bold;
+}

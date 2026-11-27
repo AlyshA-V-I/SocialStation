@@ -1,0 +1,50 @@
+
+# Dependências
+node_modules/
+**/node_modules/
+
+# Builds
+dist/
+build/
+coverage/
+.next/
+.vite/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores
+.vscode/*
+!.vscode/settings.json
+.idea/
+
+# Temporários
+*.tmp
+*.bak
+*.swp
+
+# Bancos e dados locais
+*.sqlite
+*.sqlite3
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# TypeScript cache
+*.tsbuildinfo
