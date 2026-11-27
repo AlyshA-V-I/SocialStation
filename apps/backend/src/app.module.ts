@@ -1,5 +1,8 @@
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
+import { ConfigModule } from '@nestjs/config';
+
+import { validate } from './config/env.validation.js';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -10,6 +13,11 @@ import { PaginationModule } from './common/pagination/pagination.module.js';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validate,
+    }),
+
     PaginationModule,
   ],
   controllers: [AppController],

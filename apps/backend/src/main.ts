@@ -1,13 +1,16 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
 
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  const configService = app.get(ConfigService);
+
   app.enableCors({
-    origin: 'http://localhost:5173',
+    origin: configService.get<string>('CORS_ORIGIN'),
   });
 
   app.useGlobalPipes(
@@ -18,7 +21,11 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(3000);
+  const port = configService.get<number>('PORT') ?? 3000;
+
+  await app.listen(port);
+
+  console.log(`SocialStation API rodando na porta ${port}`);
 }
 
 bootstrap();
