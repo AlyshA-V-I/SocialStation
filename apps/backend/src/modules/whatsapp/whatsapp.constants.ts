@@ -1,0 +1,1 @@
+export const WHATSAPP_GATEWAY = Symbol('WHATSAPP_GATEWAY');

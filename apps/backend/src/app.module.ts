@@ -10,6 +10,8 @@ import { AppService } from './app.service.js';
 import { ApiResponseInterceptor } from './common/interceptors/api-response.interceptor.js';
 import { ApiExceptionFilter } from './common/filters/api-exception.filter.js';
 import { PaginationModule } from './common/pagination/pagination.module.js';
+import { DatabaseModule } from './database/database.module.js';
+import { WhatsAppModule } from './modules/whatsapp/whatsapp.module.js';
 
 @Module({
   imports: [
@@ -18,7 +20,9 @@ import { PaginationModule } from './common/pagination/pagination.module.js';
       validate,
     }),
 
+    DatabaseModule,
     PaginationModule,
+    WhatsAppModule,
   ],
   controllers: [AppController],
   providers: [

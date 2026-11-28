@@ -48,3 +48,7 @@ venv/
 
 # TypeScript cache
 *.tsbuildinfo
+.neon
+
+# Prisma Client gerado
+apps/backend/src/generated/prisma/

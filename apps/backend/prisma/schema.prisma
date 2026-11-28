@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum WhatsAppWebhookEventStatus {
+  PROCESSING
+  PROCESSED
+  FAILED
+}
+
+model WhatsAppSession {
+  id          String   @id
+  name        String
+  status      String
+  phoneNumber String?
+  connectedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("whatsapp_sessions")
+}
+
+model WhatsAppWebhookEvent {
+  id                   String                       @id @default(uuid())
+  idempotencyKey       String                       @unique
+  deliveryId           String
+  sessionId            String
+  event                String
+  payload              Json
+  status               WhatsAppWebhookEventStatus   @default(PROCESSING)
+  receivedAt           DateTime                     @default(now())
+  processingStartedAt  DateTime?
+  processedAt          DateTime?
+  attempts             Int                          @default(1)
+  lastError            String?
+
+  @@index([sessionId, receivedAt])
+  @@index([status, receivedAt])
+  @@index([event, receivedAt])
+  @@map("whatsapp_webhook_events")
+}
